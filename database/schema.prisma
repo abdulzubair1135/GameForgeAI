@@ -1,0 +1,47 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Project {
+  id            String          @id @default(uuid())
+  name          String
+  localPath     String          @unique
+  engineVersion String?
+  createdAt     DateTime        @default(now())
+  generations   GenerationLog[]
+  assetCatalog  AssetCatalog[]
+}
+
+model GenerationLog {
+  id             String   @id @default(uuid())
+  projectId      String
+  project        Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  prompt         String
+  negativePrompt String?
+  seed           Int?
+  generationType String   // 'sprite', 'tileset', 'script', 'scene'
+  filePath       String
+  createdAt      DateTime @default(now())
+}
+
+model AssetCatalog {
+  id            String   @id @default(uuid())
+  projectId     String?
+  project       Project? @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  title         String
+  sourceUrl     String?
+  licenseType   String   // 'CC0', 'CC-BY', 'Custom'
+  localFilePath String
+  metadata      String?  // JSON configuration details
+  createdAt     DateTime @default(now())
+}
+
+model AppSetting {
+  key   String @id
+  value String
+}

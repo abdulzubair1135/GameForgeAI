@@ -1,0 +1,22 @@
+{
+  "name": "ai-service",
+  "version": "1.0.0",
+  "private": true,
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "@gameforge/database": "*",
+    "@gameforge/shared": "*",
+    "@gameforge/types": "*",
+    "axios": "^1.4.0",
+    "ws": "^8.13.0"
+  },
+  "devDependencies": {
+    "@types/node": "^18.0.0",
+    "@types/ws": "^8.5.5",
+    "typescript": "^5.1.0"
+  }
+}

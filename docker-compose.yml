@@ -1,0 +1,42 @@
+version: '3.8'
+
+services:
+  # Isolated Local LLM Endpoint
+  ollama:
+    image: ollama/ollama:latest
+    container_name: gameforge_ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_storage:/root/.ollama
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    restart: unless-stopped
+
+  # Local Image/Sprite Generation Pipeline
+  comfyui:
+    image: yanwk/comfyui:latest
+    container_name: gameforge_comfyui
+    ports:
+      - "8188:8188"
+    volumes:
+      - comfyui_storage:/home/user/ComfyUI
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    restart: unless-stopped
+
+volumes:
+  ollama_storage:
+    driver: local
+  comfyui_storage:
+    driver: local

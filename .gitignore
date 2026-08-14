@@ -1,0 +1,40 @@
+# Dependency directories
+node_modules/
+jspm_packages/
+
+# Build outputs
+dist/
+build/
+out/
+.next/
+.nuxt/
+bin/
+
+# SQLite databases & logs
+*.db
+*.sqlite
+*.log
+logs/
+
+# Env files
+.env
+.env.local
+.env.production
+.env.development
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Cache directories
+.turbo/
+.cache/
+cache/
+
+# Temp files
+temp/
+exports/
+
+# VS configurations
+.vs/
+

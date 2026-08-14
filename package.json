@@ -1,0 +1,24 @@
+{
+  "name": "gameforge-ai-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GameForge AI — Hybrid Offline + Online Game AI Studio for Godot",
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "test": "turbo run test",
+    "lint": "turbo run lint",
+    "format": "prettier --write \"**/*.{ts,tsx,js,json,md}\""
+  },
+  "devDependencies": {
+    "prettier": "^3.0.0",
+    "turbo": "^1.10.0",
+    "typescript": "^5.1.0"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "services/*",
+    "database"
+  ]
+}
